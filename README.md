@@ -1,62 +1,65 @@
-# Pre-Build Stage — ERP Monitor
+# ERP Monitor
 
-> **Status:** Planning & Validation (Pre-Build) — core feature implementation has not started yet.
+Centralized error monitoring and health checks for multiple **Frappe / ERPNext** sites from a single dashboard.
 
----
-
-## 1. Completed So Far
-- [x] Created public GitHub repository: `maymang/erp_monitor`
-- [x] Added and pushed `AGPL-3.0` license (`LICENSE`)
-- [x] Set English repository description and topics
-- [x] Scaffolded base Frappe app structure (`pyproject.toml`, `.gitignore`, `erp_monitor/`)
+> **Status:** Early development (pre-alpha). The repository currently contains the base Frappe app scaffold.
 
 ---
 
-## 2. Decisions Required Before Building (Pre-Build Decisions)
+## Why ERP Monitor?
 
-| Item | Decision Needed | Status |
-|---|---|---|
-| Primary Persona | DevOps / Frappe Developer / IT Manager | `TBD` |
-| Target Frappe Versions | v14 / v15 / Both | `TBD` |
-| Deployment Model | Single app (Client or Server mode) / Two separate apps | `TBD` |
-| Sensitive Data Policy | Fields and patterns to sanitize before sending | `TBD` |
-| Error Retention Period | 30 / 60 / 90 days | `TBD` |
-| First MVP Alert Channel | Email / Telegram / Webhook | `TBD` |
+Managing multiple Frappe/ERPNext sites makes it hard to spot failures before users report them. **ERP Monitor** aims to provide a lightweight, self-hosted monitoring app built specifically for the Frappe ecosystem.
 
 ---
 
-## 3. Idea Validation
-- [ ] Identify 5–10 Frappe/ERPNext sites or teams willing to try the beta.
-- [ ] Document the top 5 recurring Frappe errors that need faster detection and diagnostics.
-- [ ] Define the clear gap compared to existing tools.
+## Planned Features
 
-### Competitor Comparison (to be completed before implementation)
-
-| Tool | Key Features | Cost | Gap We Fill |
-|---|---|---|---|
-| Sentry | Advanced error tracking | `TBD` | `TBD` |
-| GlitchTip | Lightweight open-source alternative | `TBD` | `TBD` |
-| Frappe Cloud | Built-in monitoring for hosted sites | `TBD` | `TBD` |
-| Grafana / Loki | Flexible full-stack observability | `TBD` | `TBD` |
+- **Centralized Error Tracking:** Capture and group recurring errors across multiple sites using fingerprinting.
+- **Automated Health Checks:** Monitor Redis, Scheduler, Workers, disk space, email queue, and stuck background jobs.
+- **Multi-Channel Alerts:** Send notifications via Email, Telegram, or Webhooks with configurable severity filters.
+- **Sanitized Payloads:** Strip sensitive fields and credentials on the client side before sending any event.
+- **Guided Diagnostics:** Suggest actionable fixes for common Frappe/ERPNext issues.
 
 ---
 
-## 4. Success Metrics
-- **Mean Time to Detect (MTTD):** Detect errors before users report them.
-- **Resolution Rate:** Number of errors resolved using suggested diagnostics.
-- **Retention:** Percentage of sites still running the app after 30 days.
+## Architecture
+
+ERP Monitor follows a simple **Client → Central Server** model:
+
+- **Client (monitored sites):** Captures sanitized error events and runs periodic health checks.
+- **Central Server:** Receives, groups, and displays events and site health in a single dashboard.
 
 ---
 
-## 5. Definition of Ready for MVP Implementation
-Start writing MVP code once:
-- [ ] Decisions in Section (2) are finalized.
-- [ ] Minimal MVP scope is confirmed (`Monitored Site` + `Error Event` + `ingest.py` + `error_capture.py`).
-- [ ] Detailed tasks are moved to GitHub Issues.
+## Installation
+
+> **Note:** Core DocTypes and APIs are not implemented yet. Once the MVP is ready, install it like any standard Frappe app:
+
+```bash
+bench get-app https://github.com/maymang/erp_monitor
+bench --site <your-site> install-app erp_monitor
+```
 
 ---
 
-## 6. Next Steps
-1. Build core DocTypes: `Monitored Site` and `Error Event`.
-2. Add ingestion endpoint (`api/ingest.py`) and error capture hook (`client/error_capture.py`).
-3. Verify end-to-end delivery of the first error from a test site to the central server.
+## Roadmap
+
+- [x] Repository setup, `AGPL-3.0` license, CI linting, and issue templates
+- [x] Base Frappe app scaffold (`pyproject.toml`, `hooks.py`, `modules.txt`)
+- [ ] **MVP:** `Monitored Site`, `Error Event`, ingestion API, and error capture hook
+- [ ] **Health Checks:** Periodic checks for core Frappe services
+- [ ] **Alerting:** Email, Telegram, and Webhook notifiers
+- [ ] **Grouping & Diagnostics:** Error fingerprinting and suggested fixes
+
+---
+
+## Contributing & Security
+
+- Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a Pull Request.
+- To report a security vulnerability privately, see [SECURITY.md](./SECURITY.md).
+
+---
+
+## License
+
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. See [LICENSE](./LICENSE) for details.
